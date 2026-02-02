@@ -1,0 +1,5 @@
+﻿
+> cos-frontend@0.0.0 build
+> tsc -b && vite build
+
+src/pages/profile/ProfilePage.tsx(342,23): error TS2322: Type 'unknown' is not assignable to type 'ReactNode'.

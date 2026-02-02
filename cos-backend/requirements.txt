@@ -1,0 +1,11 @@
+Django>=4.2
+djangorestframework
+gunicorn
+mysqlclient
+reportlab
+qrcode[pil]
+Pillow
+celery
+redis
+python-dotenv
+cryptography

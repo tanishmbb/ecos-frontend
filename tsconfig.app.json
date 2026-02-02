@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "composite": true,
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+
+
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    "baseUrl": "src",
+    "paths": {
+      "@api/*": ["api/*"],
+
+      "@auth/*": ["auth/*"],
+      "@assets/*": ["assets/*"],
+      "@services/*": ["services/*"],
+      "@pages/*": ["pages/*"],
+      "@components/*": ["components/*"],
+      "@community/*": ["community/*"],
+      "@router/*": ["router/*"],
+      "@styles/*": ["styles/*"],
+      "@lib/*": ["lib/*"],
+      "@models/*": ["types/*"],
+      "@organizer/*": ["pages/organizer/*"],
+      "@context/*": ["context/*"]
+    },
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noFallthroughCasesInSwitch": true,
+
+
+  },
+  "include": ["src"]
+}

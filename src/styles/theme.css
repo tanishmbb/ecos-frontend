@@ -1,0 +1,112 @@
+/* Theme CSS Variables */
+
+:root {
+  /* Default: Dark Theme */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #111111;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-card-hover: rgba(255, 255, 255, 0.1);
+
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --border-primary: rgba(255, 255, 255, 0.1);
+  --border-secondary: rgba(255, 255, 255, 0.05);
+
+  --accent-primary: #8b5cf6;
+  --accent-secondary: #6366f1;
+  --accent-gradient: linear-gradient(135deg, #8b5cf6, #6366f1);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+  --shadow-accent: 0 4px 14px rgba(139, 92, 246, 0.25);
+
+  --bg-inverse: #ffffff;
+  --text-inverse: #000000;
+}
+
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  --bg-card: rgba(0, 0, 0, 0.02);
+  --bg-card-hover: rgba(0, 0, 0, 0.05);
+
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+
+  --border-primary: rgba(0, 0, 0, 0.1);
+  --border-secondary: rgba(0, 0, 0, 0.05);
+
+  --accent-primary: #7c3aed;
+  --accent-secondary: #4f46e5;
+  --accent-gradient: linear-gradient(135deg, #7c3aed, #4f46e5);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-accent: 0 4px 14px rgba(124, 58, 237, 0.2);
+
+  --bg-inverse: #111827;
+  --text-inverse: #ffffff;
+}
+
+/* Base body styles using theme variables */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============== UTILITY CLASSES ============== */
+
+/* Text Colors */
+.text-theme-primary { color: var(--text-primary) !important; }
+.text-theme-secondary { color: var(--text-secondary) !important; }
+.text-theme-muted { color: var(--text-muted) !important; }
+.text-theme-inverse { color: var(--text-inverse) !important; }
+
+/* Background Colors */
+.bg-theme-primary { background-color: var(--bg-primary) !important; }
+.bg-theme-secondary { background-color: var(--bg-secondary) !important; }
+.bg-theme-tertiary { background-color: var(--bg-tertiary) !important; }
+.bg-theme-card { background-color: var(--bg-card) !important; }
+.bg-theme-inverse { background-color: var(--bg-inverse) !important; }
+
+/* Border Colors */
+.border-theme-primary { border-color: var(--border-primary) !important; }
+.border-theme-secondary { border-color: var(--border-secondary) !important; }
+
+/* Card Utility - apply to containers for consistent cards */
+.card-theme {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.card-theme:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent-primary);
+}
+
+/* Page Header Utility */
+.page-header-theme {
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+}
+
+/* Section title utility */
+.section-title-theme {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Muted text utility */
+.muted-text-theme {
+  color: var(--text-muted);
+}
+

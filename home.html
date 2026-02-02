@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORENNA (F-COS) | The Unified Community Operating System</title>
+    <meta name="description" content="FORENNA is the operating system for human organization. A unified feed for events, governance, learning, and work.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            purple: '#A855F7',
+                            cyan: '#06B6D4',
+                            pink: '#F472B6',
+                            void: '#030304',
+                            glass: 'rgba(255, 255, 255, 0.03)'
+                        }
+                    },
+                    animation: {
+                        'galaxy-spin': 'spin 180s linear infinite',
+                        'float': 'float 8s ease-in-out infinite',
+                        'float-delayed': 'float 8s ease-in-out 4s infinite',
+                        'pulse-glow': 'pulseGlow 5s ease-in-out infinite',
+                        'scan': 'scan 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.5, filter: 'brightness(1)' },
+                            '50%': { opacity: 0.8, filter: 'brightness(1.2)' },
+                        },
+                        scan: {
+                            '0%': { transform: 'translateY(-100%)', opacity: 0 },
+                            '50%': { opacity: 1 },
+                            '100%': { transform: 'translateY(100%)', opacity: 0 }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ===============================
+           UNIVERSE BACKGROUND
+           =============================== */
+        body {
+            background-color: #030304;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* 1. Deep Galaxy Core */
+        .galaxy-core {
+            position: fixed;
+            top: 50%; left: 50%;
+            width: 140vw; height: 140vw;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle at center, rgba(88, 28, 135, 0.15) 0%, rgba(6, 182, 212, 0.08) 30%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(80px);
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* 2. Liquid Glass UI */
+        .glass-panel {
+            background: rgba(20, 20, 25, 0.6);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card {
+            background: linear-gradient(165deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .glass-card:hover {
+            background: linear-gradient(165deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+            border-color: rgba(168, 85, 247, 0.3);
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 40px -10px rgba(168, 85, 247, 0.15);
+        }
+
+        /* 3. Text Gradients */
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 30%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, #fff 30%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 4. Gamification Bars */
+        .xp-bar-container {
+            background: rgba(0,0,0,0.4);
+            border-radius: 99px;
+            overflow: hidden;
+            height: 6px;
+        }
+        .xp-bar-fill {
+            background: linear-gradient(90deg, #A855F7, #06B6D4);
+            height: 100%;
+            border-radius: 99px;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+        }
+
+        /* Utilities */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="selection:bg-brand-purple/30 selection:text-white font-sans antialiased">
+
+    <!-- DEEP SPACE BACKGROUND -->
+    <div class="galaxy-core animate-galaxy-spin"></div>
+    <div class="stars"></div>
+
+    <!-- Floating Nebulas -->
+    <div class="fixed top-0 left-0 w-[800px] h-[800px] bg-brand-purple/10 rounded-full blur-[120px] animate-float opacity-40 pointer-events-none"></div>
+    <div class="fixed bottom-0 right-0 w-[800px] h-[800px] bg-brand-cyan/10 rounded-full blur-[120px] animate-float-delayed opacity-40 pointer-events-none"></div>
+
+    <!-- HUD NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-brand-void/80 backdrop-blur-xl transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-purple to-brand-cyan flex items-center justify-center shadow-lg shadow-brand-purple/20">
+                    <span class="font-heading font-bold text-white text-lg">F</span>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-xl tracking-tight text-white leading-none">FORENNA</h1>
+                    <p class="font-mono text-[10px] text-gray-400 tracking-widest uppercase">Community OS v2.0</p>
+                </div>
+            </div>
+
+            <!-- Central Control -->
+            <div class="hidden md:flex items-center gap-2 bg-white/5 rounded-full p-1 border border-white/5 backdrop-blur-md">
+                <a href="#feed-engine" class="px-5 py-2 text-xs font-bold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all">Feed OS</a>
+                <a href="#layers" class="px-5 py-2 text-xs font-bold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all">Arch</a>
+                <a href="#domains" class="px-5 py-2 text-xs font-bold text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all">Modules</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden lg:flex items-center gap-2 text-xs font-mono text-gray-500">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    SYSTEM ONLINE
+                </div>
+                <button class="bg-white text-black px-6 py-2.5 rounded-full text-xs font-bold hover:scale-105 transition-transform shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                    Connect Identity
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative pt-32">
+
+        <!-- HERO: THE OPERATING SYSTEM VISION -->
+        <section class="min-h-[90vh] flex flex-col items-center justify-center relative px-6 text-center">
+            <div class="relative z-10 max-w-5xl mx-auto">
+                <div class="mb-6 flex justify-center reveal">
+                    <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-brand-cyan tracking-widest uppercase flex items-center gap-2 backdrop-blur-md">
+                        <i data-lucide="cpu" class="w-3 h-3"></i> Not a Platform. An Operating System.
+                    </span>
+                </div>
+
+                <h1 class="font-heading text-6xl md:text-8xl lg:text-9xl font-black mb-8 leading-[0.9] tracking-tight text-white reveal">
+                    The OS for <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple via-white to-brand-cyan">Human Org.</span>
+                </h1>
+
+                <p class="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 font-light mb-12 leading-relaxed reveal delay-100">
+                    Windows runs companies. AWS runs the internet. <strong class="text-white">FORENNA runs communities.</strong><br>
+                    A unified infrastructure where events, governance, learning, and work flow into a single, intelligent, verifiable feed.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6 reveal delay-200">
+                    <button class="px-10 py-5 bg-white text-black rounded-full font-bold text-sm tracking-wide hover:shadow-[0_0_50px_rgba(255,255,255,0.4)] transition-all transform hover:-translate-y-1">
+                        INITIALIZE COS FEED
+                    </button>
+                    <button class="flex items-center gap-2 px-10 py-5 glass-panel rounded-full text-white font-bold text-sm hover:bg-white/10 transition-all">
+                        <i data-lucide="layers" class="w-4 h-4 text-brand-purple"></i>
+                        VIEW ARCHITECTURE
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: THE LIVING FEED ENGINE -->
+        <section id="feed-engine" class="py-32 relative z-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-12 gap-12 items-start">
+
+                    <!-- Left: Philosophy -->
+                    <div class="lg:col-span-5 sticky top-32 reveal">
+                        <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-6">
+                            Everything is a Signal.<br>
+                            <span class="text-gradient">One Living Feed.</span>
+                        </h2>
+                        <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                            Traditional platforms fragment your life. COS unifies it. Every action—a vote, a certificate, a job application—becomes an object in your personal <strong>Unified Activity Graph</strong>.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-brand-purple/20 flex items-center justify-center text-brand-purple"><i data-lucide="radio" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-white">Announcement Feed</h4>
+                                    <p class="text-xs text-gray-400">Critical updates, pinned protocols.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-white">Impact Feed</h4>
+                                    <p class="text-xs text-gray-400">Metrics, milestones, collective wins.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400"><i data-lucide="vote" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-white">Governance Feed</h4>
+                                    <p class="text-xs text-gray-400">Proposals, consensus, transparency.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: The Interactive Feed UI -->
+                    <div class="lg:col-span-7 reveal delay-100">
+                        <div class="glass-panel rounded-[3rem] p-2 border border-white/10 shadow-2xl relative overflow-hidden">
+                            <!-- Status Bar -->
+                            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-purple via-brand-cyan to-brand-purple animate-shimmer"></div>
+
+                            <div class="bg-brand-void rounded-[2.5rem] h-[800px] overflow-y-auto no-scrollbar relative">
+
+                                <!-- Feed Header -->
+                                <div class="sticky top-0 z-20 bg-brand-void/80 backdrop-blur-xl p-6 border-b border-white/5 flex justify-between items-center">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-purple to-brand-cyan"></div>
+                                        <span class="font-bold text-white">My Unified Feed</span>
+                                    </div>
+                                    <div class="flex gap-3">
+                                        <i data-lucide="search" class="text-gray-400 w-5 h-5"></i>
+                                        <i data-lucide="bell" class="text-gray-400 w-5 h-5"></i>
+                                    </div>
+                                </div>
+
+                                <!-- FEED ITEMS -->
+                                <div class="p-4 space-y-4">
+
+                                    <!-- Item 1: GOVERNANCE (G-COS) -->
+                                    <div class="p-5 rounded-3xl bg-white/5 border border-white/5 hover:border-blue-500/30 transition-all cursor-pointer group">
+                                        <div class="flex justify-between items-start mb-3">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400">
+                                                    <i data-lucide="vote" class="w-5 h-5"></i>
+                                                </div>
+                                                <div>
+                                                    <h4 class="font-bold text-sm text-white">DAO Governance</h4>
+                                                    <p class="text-[10px] font-mono text-blue-400">G-COS • ACTIVE PROPOSAL</p>
+                                                </div>
+                                            </div>
+                                            <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-300 text-[10px] font-bold">24H LEFT</span>
+                                        </div>
+                                        <h3 class="text-lg font-bold text-white mb-2">Proposal #42: Allocate Q3 Grants Budget</h3>
+                                        <p class="text-sm text-gray-400 mb-4">Community vote to distribute 50k treasury funds to 3 winning builder projects.</p>
+                                        <div class="h-2 bg-gray-800 rounded-full overflow-hidden mb-4">
+                                            <div class="h-full bg-blue-500 w-[65%]"></div>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="flex-1 py-2 bg-blue-600 rounded-xl text-xs font-bold text-white">Vote YES</button>
+                                            <button class="flex-1 py-2 bg-white/5 rounded-xl text-xs font-bold text-gray-300">Vote NO</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item 2: LEARNING (L-COS) -->
+                                    <div class="p-5 rounded-3xl bg-white/5 border border-white/5 hover:border-brand-purple/30 transition-all cursor-pointer group">
+                                        <div class="flex justify-between items-start mb-3">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-full bg-brand-purple/10 flex items-center justify-center text-brand-purple">
+                                                    <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                                                </div>
+                                                <div>
+                                                    <h4 class="font-bold text-sm text-white">Micro-Learning</h4>
+                                                    <p class="text-[10px] font-mono text-brand-purple">L-COS • ACHIEVEMENT UNLOCKED</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-4">
+                                            <div class="w-20 h-20 bg-gray-800 rounded-2xl flex items-center justify-center shrink-0 border border-white/10">
+                                                <i data-lucide="award" class="w-8 h-8 text-yellow-500"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="text-lg font-bold text-white mb-1">System Architect I</h3>
+                                                <p class="text-sm text-gray-400 mb-2">You ranked in the top 5% of the "Distributed Systems" cohort.</p>
+                                                <div class="flex items-center gap-2 text-[10px] font-mono text-green-400">
+                                                    <i data-lucide="shield-check" class="w-3 h-3"></i> VERIFIED ON-CHAIN
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item 3: BUILDER (B-COS) -->
+                                    <div class="p-5 rounded-3xl bg-white/5 border border-white/5 hover:border-orange-500/30 transition-all cursor-pointer group">
+                                        <div class="flex justify-between items-start mb-3">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400">
+                                                    <i data-lucide="hammer" class="w-5 h-5"></i>
+                                                </div>
+                                                <div>
+                                                    <h4 class="font-bold text-sm text-white">Project Milestone</h4>
+                                                    <p class="text-[10px] font-mono text-orange-400">B-COS • BUILDER UPDATE</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p class="text-sm text-gray-300 mb-3"><span class="font-bold text-white">@sarah_dev</span> pushed 3 commits to <span class="text-white underline decoration-orange-500">Project Atlas</span>.</p>
+                                        <div class="p-3 bg-black/40 rounded-xl font-mono text-[10px] text-gray-500 border-l-2 border-orange-500">
+                                            > feat: integrated identity layer v2<br>
+                                            > fix: resolved trust graph latency<br>
+                                            > docs: updated api reference
+                                        </div>
+                                    </div>
+
+                                    <!-- Item 4: SOCIAL IMPACT (S-COS) -->
+                                    <div class="p-5 rounded-3xl bg-white/5 border border-white/5 hover:border-green-500/30 transition-all cursor-pointer group">
+                                        <div class="flex justify-between items-start mb-3">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-400">
+                                                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                                                </div>
+                                                <div>
+                                                    <h4 class="font-bold text-sm text-white">Impact Report</h4>
+                                                    <p class="text-[10px] font-mono text-green-400">S-COS • NON-PROFIT</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="relative h-40 rounded-xl overflow-hidden mb-3">
+                                            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80" alt="Volunteers">
+                                            <div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-white">
+                                                Volunteers: 45 | Hours: 120
+                                            </div>
+                                        </div>
+                                        <h3 class="text-base font-bold text-white mb-1">City Clean-Up Drive Success</h3>
+                                        <p class="text-sm text-gray-400">Verified impact metrics are now live on the dashboard.</p>
+                                    </div>
+
+                                </div>
+
+                                <!-- Floating Action Button -->
+                                <div class="absolute bottom-6 right-6 w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg shadow-white/20 cursor-pointer hover:scale-110 transition-transform">
+                                    <i data-lucide="plus" class="text-black w-6 h-6"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE LAYER CAKE (ARCHITECTURE) -->
+        <section id="layers" class="py-32 relative">
+            <div class="absolute inset-0 bg-brand-purple/5 blur-[100px]"></div>
+
+            <div class="max-w-6xl mx-auto px-6 text-center">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-16">
+                    A Multi-Layer <span class="text-gradient">Operating System</span>
+                </h2>
+
+                <div class="flex flex-col gap-6 items-center">
+
+                    <!-- LAYER 3: DOMAINS -->
+                    <div class="w-full max-w-4xl glass-card p-8 border-t-4 border-t-brand-cyan hover:scale-[1.02] transition-transform">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="px-3 py-1 bg-brand-cyan/20 text-brand-cyan rounded text-xs font-mono font-bold">LAYER 3</span>
+                            <h3 class="text-2xl font-bold text-white">Modular Domain OS Layer</h3>
+                        </div>
+                        <p class="text-gray-400 text-left mb-6">Plug-and-play operating systems for specific needs. Education, Work, Governance, Research.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-xs text-gray-300 border border-white/5">E-COS</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-xs text-gray-300 border border-white/5">L-COS</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-xs text-gray-300 border border-white/5">G-COS</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-xs text-gray-300 border border-white/5">B-COS</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-xs text-gray-300 border border-white/5">S-COS</span>
+                        </div>
+                    </div>
+
+                    <!-- CONNECTOR -->
+                    <div class="h-8 w-1 border-l-2 border-dashed border-gray-700"></div>
+
+                    <!-- LAYER 2: INFRASTRUCTURE -->
+                    <div class="w-full max-w-3xl glass-card p-8 border-t-4 border-t-white hover:scale-[1.02] transition-transform">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="px-3 py-1 bg-white/20 text-white rounded text-xs font-mono font-bold">LAYER 2</span>
+                            <h3 class="text-2xl font-bold text-white">Community Infrastructure Layer</h3>
+                        </div>
+                        <p class="text-gray-400 text-left mb-4">The rails that communities run on. Roles, permissions, voting consensus, audit logs, and treasury management.</p>
+                    </div>
+
+                    <!-- CONNECTOR -->
+                    <div class="h-8 w-1 border-l-2 border-dashed border-gray-700"></div>
+
+                    <!-- LAYER 1: IDENTITY -->
+                    <div class="w-full max-w-2xl glass-card p-8 border-t-4 border-t-brand-purple hover:scale-[1.02] transition-transform relative overflow-hidden">
+                        <div class="absolute inset-0 bg-brand-purple/5 animate-pulse"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-4 mb-4">
+                                <span class="px-3 py-1 bg-brand-purple/20 text-brand-purple rounded text-xs font-mono font-bold">LAYER 1</span>
+                                <h3 class="text-2xl font-bold text-white">Identity & Trust Layer</h3>
+                            </div>
+                            <p class="text-gray-400 text-left">The foundation. Unified user identity, verifiable credentials, reputation scores, and cross-community trust graphs.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DEEP DOMAIN MODULES (BENTO GRID) -->
+        <section id="domains" class="py-32 relative z-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20 reveal">
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-6">
+                        Infinite Domains.<br>
+                        <span class="text-gradient-cyan">Powered by F-COS.</span>
+                    </h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                        From research think-tanks to city governance, COS expands to fit any human organization.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- L-COS -->
+                    <div class="glass-card p-8 group">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-purple/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="graduation-cap" class="w-6 h-6 text-brand-purple"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">L-COS <span class="text-sm font-normal text-gray-500 ml-2">Education OS</span></h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Beyond LMS. Peer-verified learning, skill graphs, live cohorts, and AI tutors. Learning content is auto-generated from discussions.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[10px] text-gray-400">Skill Proofs</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[10px] text-gray-400">Cohorts</span>
+                        </div>
+                    </div>
+
+                    <!-- C-COS -->
+                    <div class="glass-card p-8 group">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-cyan/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="briefcase" class="w-6 h-6 text-brand-cyan"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">C-COS <span class="text-sm font-normal text-gray-500 ml-2">Career OS</span></h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Not a job board—an economic network. Community-verified resumes, skill-based hiring, and DAO-like work distribution.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[10px] text-gray-400">Verified Resume</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[10px] text-gray-400">Talent Hub</span>
+                        </div>
+                    </div>
+
+                    <!-- G-COS -->
+                    <div class="glass-card p-8 group">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="landmark" class="w-6 h-6 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">G-COS <span class="text-sm font-normal text-gray-500 ml-2">Civic OS</span></h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Transparent voting feeds, policy discussions, and impact dashboards. Perfect for student bodies, NGOs, and local governance.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-white/5 rounded text-[10px] text-gray-400">Consensus</span>
+                            <span class="px-2 py-1 bg-white/5 rounded text-[10px] text-gray-400">Digital Citizenship</span>
+                        </div>
+                    </div>
+
+                    <!-- B-COS (Builder) -->
+                    <div class="glass-card p-8 group">
+                        <div class="w-12 h-12 rounded-2xl bg-orange-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="hammer" class="w-6 h-6 text-orange-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">B-COS <span class="text-sm font-normal text-gray-500 ml-2">Builder OS</span></h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            For makers. Contribution tracking, project milestones, and reputation earned via commits and output, not likes.
+                        </p>
+                    </div>
+
+                    <!-- S-COS (Social Impact) -->
+                    <div class="glass-card p-8 group">
+                        <div class="w-12 h-12 rounded-2xl bg-green-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="sprout" class="w-6 h-6 text-green-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">S-COS <span class="text-sm font-normal text-gray-500 ml-2">Impact OS</span></h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Volunteer tracking, donation transparency, and outcome-based reporting. Gain credibility via data, not claims.
+                        </p>
+                    </div>
+
+                    <!-- R-COS (Research) -->
+                    <div class="glass-card p-8 group">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="microscope" class="w-6 h-6 text-pink-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">R-COS <span class="text-sm font-normal text-gray-500 ml-2">Research OS</span></h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Peer review feeds, open innovation challenges, and grant distribution. Ideas ranked by contribution quality.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: GAMIFIED IDENTITY -->
+        <section class="py-32 relative bg-brand-void border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+
+                <div class="reveal">
+                    <span class="text-brand-purple font-mono text-xs tracking-widest uppercase mb-4 block">Layer 1: Identity</span>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-6">
+                        Your Profile is <br>
+                        <span class="text-gradient">Proof of Work.</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8">
+                        The COS profile isn't just a bio. It's a living record of your contributions, verified skills, and community reputation.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+                            <span class="text-gray-300">Cross-community Credibility Score</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+                            <span class="text-gray-300">Verifiable Skill Graph</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+                            <span class="text-gray-300">Role-based Authority</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="reveal delay-100">
+                    <div class="glass-card p-8 border-t-4 border-t-brand-purple">
+                        <div class="flex items-center gap-6 mb-8">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-gray-700 to-black p-1 shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" class="w-full h-full rounded-full object-cover" alt="User">
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Davide.cos</h3>
+                                <p class="text-brand-purple text-sm font-bold mb-2">LVL 42 ARCHITECT</p>
+                                <div class="flex gap-2">
+                                    <span class="px-2 py-1 bg-green-500/10 text-green-400 text-[10px] rounded font-mono">TRUST: 98/100</span>
+                                    <span class="px-2 py-1 bg-blue-500/10 text-blue-400 text-[10px] rounded font-mono">VOTES: 452</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-gray-400 mb-2">
+                                    <span>Engineering Skill Graph</span>
+                                    <span>85% Verified</span>
+                                </div>
+                                <div class="xp-bar-container">
+                                    <div class="xp-bar-fill w-[85%]"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-gray-400 mb-2">
+                                    <span>Community Governance</span>
+                                    <span>60% Verified</span>
+                                </div>
+                                <div class="xp-bar-container">
+                                    <div class="xp-bar-fill w-[60%] bg-gradient-to-r from-blue-500 to-purple-500"></div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-4 gap-2 mt-6">
+                                <div class="aspect-square bg-white/5 rounded-xl flex items-center justify-center border border-white/5 tooltip" title="Early Adopter">
+                                    <i data-lucide="zap" class="w-5 h-5 text-yellow-500"></i>
+                                </div>
+                                <div class="aspect-square bg-white/5 rounded-xl flex items-center justify-center border border-white/5">
+                                    <i data-lucide="flag" class="w-5 h-5 text-red-500"></i>
+                                </div>
+                                <div class="aspect-square bg-white/5 rounded-xl flex items-center justify-center border border-white/5">
+                                    <i data-lucide="users" class="w-5 h-5 text-blue-500"></i>
+                                </div>
+                                <div class="aspect-square bg-white/5 rounded-xl flex items-center justify-center border border-white/5 opacity-30">
+                                    <i data-lucide="lock" class="w-5 h-5 text-gray-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-24 bg-black relative overflow-hidden">
+            <div class="absolute inset-0 bg-brand-purple/5 blur-[100px] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+                <h2 class="font-heading text-5xl md:text-7xl font-bold text-white mb-8">
+                    Is this on <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-brand-cyan">COS?</span>
+                </h2>
+                <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                    The question people will ask when looking for trusted communities.
+                </p>
+
+                <button class="px-12 py-5 bg-white text-black rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+                    Create Your Community OS
+                </button>
+
+                <div class="mt-24 pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 font-mono uppercase tracking-widest">
+                    <p>&copy; 2024 FORENNA COS. SYSTEM OPERATIONAL.</p>
+                    <div class="flex gap-8 mt-4 md:mt-0">
+                        <a href="#" class="hover:text-white transition-colors">Manifesto</a>
+                        <a href="#" class="hover:text-white transition-colors">Protocol</a>
+                        <a href="#" class="hover:text-white transition-colors">Status</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- JS INTERACTIONS -->
+    <script>
+        lucide.createIcons();
+
+        // Reveal Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Simple Interaction for Feed Items
+        document.querySelectorAll('.group').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = "scale(1.02)";
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = "scale(1)";
+            });
+        });
+    </script>
+</body>
+</html>
